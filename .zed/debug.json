@@ -5,11 +5,9 @@
 [
   {
     "label": "Debug",
-    "adapter": "GDB",
     "program": "imp.exe",
-    "args": "./game.dll",
+    "args": ".",
     "cwd": "$ZED_WORKTREE_ROOT",
     "request": "launch",
-    "build": "Build",
   }
 ]

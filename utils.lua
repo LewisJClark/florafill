@@ -9,3 +9,30 @@ function swap_screens(new_screen)
    Game.screen = new_screen
    Game.screen.enter()
 end
+
+---------------------------------------------------------------------------------------------
+function timer_create(duration, oneshot)
+   return {
+      running = true,
+      duration = duration,
+      remaining = duration,
+      oneshot = oneshot
+   }
+end
+
+---------------------------------------------------------------------------------------------
+function timer_tick(timer, dt)
+   local result = false
+
+   if timer.running  and timer.remaining > 0 then
+      timer.remaining = timer.remaining - dt
+      if timer.remaining <= 0 then
+         result = true
+         if not timer.oneshot then
+            timer.remaining = timer.duration
+         end
+      end
+   end
+
+   return result
+end

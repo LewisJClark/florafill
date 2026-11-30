@@ -1,5 +1,0 @@
-CompileFlags:
-   Add:
-      - "-std=c99"
-      - "-I"
-      - "C:/dev/include"

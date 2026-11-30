@@ -2,18 +2,33 @@ require("utils")
 
 Game = {
    BASE_WIDTH = 640,
-   BASE_HEIGHT = 320,
+   BASE_HEIGHT = 360,
 
    debug = false,
 
+   canvas_w = 640,
+   canvas_h = 360,
+
+   mouse_x = 0,
+   mouse_y = 0,
+   hover_text = {
+      text = nil,
+      width = nil,
+      height = nil
+   },
+
    screens = {},
-   screen = nil
+   screen = nil,
+
+   coins = 0,
+   cuttings = 0,
+   plant_cost = 0
 }
 
 ---------------------------------------------------------------------------------------------
 function _load()
    Imp.window_set_title("Florafill");
-   Imp.window_set_target_fps(60);
+   Imp.window_set_target_fps(144);
    Imp.window_set_size(Game.BASE_WIDTH, Game.BASE_HEIGHT);
    Imp.window_canvas_set_size(Game.BASE_WIDTH, Game.BASE_HEIGHT);
    Imp.input_hide_mouse()
@@ -34,10 +49,18 @@ end
 ---------------------------------------------------------------------------------------------
 function _tick(dt)
    local mx, my = Imp.input_get_mouse_pos()
+   Game.mouse_x, Game.mouse_y = mx, my
+
+   Ui.clear_hover_text()
 
    Game.screen.tick(dt)
 
    Imp.draw_begin()
+
+   if Game.hover_text.text then
+      Ui.hover_text()
+   end
+
    if Imp.input_down(INP_CONFIRM) then
       Imp.draw_set_color(COL_BLACK_TRANSPARENT)
       Imp.draw_sprite(SPR_CURSOR_CLICK, 0, mx + 2, my + 2, 1, 1, 0)

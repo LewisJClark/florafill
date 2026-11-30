@@ -50,6 +50,10 @@ function main_menu_tick(dt)
       Imp.quit()
    end
 
+   if Ui.update_element_hover_time(main_menu.play_button, dt) > 1.0 then
+      Ui.set_hover_text("Press to play.")
+   end
+
    Imp.draw_end()
 end
 
