@@ -23,6 +23,7 @@ function _load()
    require("ui")
 
    Game.screens.main_menu = require("screen_main_menu")
+   Game.screens.garden = require("screen_garden")
    Game.screen = Game.screens.main_menu
 
    Imp.draw_set_font(FNT_QUAVER)
