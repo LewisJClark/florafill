@@ -5,9 +5,9 @@ end
 
 ---------------------------------------------------------------------------------------------
 function swap_screens(new_screen)
-   Game.screen.leave()
+   Game.screens[Game.screen].leave()
    Game.screen = new_screen
-   Game.screen.enter()
+   Game.screens[Game.screen].enter()
 end
 
 ---------------------------------------------------------------------------------------------

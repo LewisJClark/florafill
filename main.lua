@@ -42,7 +42,7 @@ function _load()
 
    Game.screens.main_menu = Imp.fs_hot_require("screen_main_menu")
    Game.screens.garden = Imp.fs_hot_require("screen_garden")
-   Game.screen = "garden"
+   Game.screen = "main_menu"
 
    Imp.draw_set_font(FNT_QUAVER)
 
