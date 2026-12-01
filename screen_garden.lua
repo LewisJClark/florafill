@@ -1,21 +1,15 @@
 local garden = {
    coin_box = {
-      x = 8, y = 8,
-      w = 64, h = 16,
+      x = Game.canvas_w - 98, y = 2,
+      w = 96, h = 16,
       text_color = COL_GOLD,
       icon = SPR_UI_COIN_ICON
    },
-   cuttings_box = {
-      x = 76, y = 8,
-      w = 64, h = 16,
-      text_color = COL_GREEN,
-      icon = SPR_UI_CUTTING_ICON
-   },
-   cost_box = {
-      x = 144, y = 8,
-      w = 64, h = 16,
-      text_color = COL_WHITE,
-      icon = SPR_UI_PLUS_ICON
+   shop_button = {
+      x = Game.canvas_w - 98, y = Game.canvas_h - 24,
+      w = 16, h = 16,
+      center_text = true,
+      icon = SPR_UI_SHOP_ICON
    },
 }
 
@@ -31,23 +25,26 @@ end
 
 ---------------------------------------------------------------------------------------------
 function garden_tick(dt)
-
    if Ui.update_element_hover_time(garden.coin_box, dt) > 0.5 then
-      Ui.set_hover_text("Visitors to your garden will give you coins!\nThey can be spent on unlocking new plants.\n\nThe coins can, not the visitors...")
+      Ui.set_hover_text("Coins can be earned by destroying weeds and impressing visitors.\nSpend them in the shop to unlock new tools & upgrades.")
    end
-   if Ui.update_element_hover_time(garden.cuttings_box, dt) > 0.5 then
-      Ui.set_hover_text("Destroy weeds to get cuttings.\nPlacing new plants costs cuttings.")
-   end
-   if Ui.update_element_hover_time(garden.cost_box, dt) > 0.5 then
-      Ui.set_hover_text("This is how much your next plant will cost.\nThe more you place, the more they cost!")
+   if Ui.update_element_hover_time(garden.shop_button, dt) > 0.5 then
+      Ui.set_hover_text("[S] Shop")
    end
 
    Imp.draw_begin()
    Imp.draw_clear_color(COL_BACKGROUND)
-   Imp.draw_npatch(NPATCH_LEAF_BORDER, 0, 0, Game.canvas_w, Game.canvas_h, true)
+   Imp.draw_set_color(COL_DARK_GREEN)
+   Imp.draw_rect(0, 0, 16, Game.canvas_h, true)
+   Imp.draw_rect(Game.canvas_w - 96, 0, 96, Game.canvas_h, true)
+   Imp.draw_set_color(COL_WHITE)
+   Imp.draw_npatch(NPATCH_LEAF_BORDER, 16, 0, Game.canvas_w - 112, Game.canvas_h, true)
    Ui.currency_box(garden.coin_box, Game.coins)
-   Ui.currency_box(garden.cuttings_box, Game.cuttings)
-   Ui.currency_box(garden.cost_box, Game.plant_cost)
+   Imp.draw_npatch(NPATCH_TEXTBOX, Game.canvas_w - 98, 20, 96, Game.canvas_h - 46, false)
+   if Ui.icon_button(garden.shop_button) then
+      Game.coins = Game.coins + 1
+   end
+
    Imp.draw_end()
 end
 

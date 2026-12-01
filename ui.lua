@@ -61,6 +61,43 @@ function Ui.button(e)
 end
 
 ---------------------------------------------------------------------------------------------
+function Ui.icon_button(e)
+   local result = false
+
+   -- Logic.
+   if element_contains(e, Game.mouse_x, Game.mouse_y) then
+      e.hovered = true
+      if Imp.input_down(INP_CONFIRM) then
+         e.pressed = true
+      else
+         e.pressed = false
+      end
+      if Imp.input_released(INP_CONFIRM) then
+         result = true
+      end
+   else
+      e.hovered = false
+      e.pressed = false
+   end
+
+   -- Drawing.
+   if e.pressed then
+      Imp.draw_npatch(NPATCH_BUTTON_PRESSED, e.x, e.y, e.w, e.h, false)
+   elseif e.hovered then
+      Imp.draw_npatch(NPATCH_BUTTON_HOVERED, e.x, e.y, e.w, e.h, false)
+   else
+      Imp.draw_npatch(NPATCH_BUTTON_NORMAL, e.x, e.y, e.w, e.h, false)
+   end
+
+   Imp.draw_sprite(e.icon, 0, e.x, e.y, 1, 1, 0)
+   if e.text then
+      Imp.draw_text(e.text, e.x + 18, e.y + 4, 0)
+   end
+
+   return result
+end
+
+---------------------------------------------------------------------------------------------
 function Ui.set_hover_text(text)
    if Game.hover_text.text ~= text then
       Game.hover_text.text = text
@@ -84,6 +121,7 @@ function Ui.currency_box(e, value)
    Imp.draw_sprite(e.icon, 0, e.x, e.y - 1, 1, 1, 0)
    Imp.draw_set_color(e.text_color)
    Imp.draw_text(""..value, e.x + 14, e.y + 4, 0)
+   Imp.draw_set_color(COL_WHITE)
 end
 
 ---------------------------------------------------------------------------------------------

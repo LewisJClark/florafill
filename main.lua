@@ -1,4 +1,5 @@
 require("utils")
+require("inventory")
 
 Game = {
    BASE_WIDTH = 640,
@@ -20,9 +21,10 @@ Game = {
    screens = {},
    screen = nil,
 
+   -- Gameplay stuff.
+   -- This is all the stuff that needs serializing.
    coins = 0,
-   cuttings = 0,
-   plant_cost = 0
+   inventory = require("inventory")
 }
 
 ---------------------------------------------------------------------------------------------
@@ -32,28 +34,31 @@ function _load()
    Imp.window_set_size(Game.BASE_WIDTH, Game.BASE_HEIGHT);
    Imp.window_canvas_set_size(Game.BASE_WIDTH, Game.BASE_HEIGHT);
    Imp.input_hide_mouse()
+   Imp.fs_enable_hot_reload()
 
    require("assets")
    require("inputs")
    require("ui")
 
-   Game.screens.main_menu = require("screen_main_menu")
-   Game.screens.garden = require("screen_garden")
-   Game.screen = Game.screens.main_menu
+   Game.screens.main_menu = Imp.fs_hot_require("screen_main_menu")
+   Game.screens.garden = Imp.fs_hot_require("screen_garden")
+   Game.screen = "garden"
 
    Imp.draw_set_font(FNT_QUAVER)
 
-   Game.screen.enter()
+   Game.screens[Game.screen].enter()
 end
 
 ---------------------------------------------------------------------------------------------
 function _tick(dt)
+   Game.screens.garden = Imp.fs_hot_require("screen_garden")
+
    local mx, my = Imp.input_get_mouse_pos()
    Game.mouse_x, Game.mouse_y = mx, my
 
    Ui.clear_hover_text()
 
-   Game.screen.tick(dt)
+   Game.screens[Game.screen].tick(dt)
 
    Imp.draw_begin()
 
