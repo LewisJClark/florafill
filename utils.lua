@@ -4,6 +4,11 @@ function math.round(x)
 end
 
 ---------------------------------------------------------------------------------------------
+function rect_contains(r, x, y)
+   return x >= r[1] and x < (r[1] + r[3]) and y >= r[2] and y < (r[2] + r[4])
+end
+
+---------------------------------------------------------------------------------------------
 function swap_screens(new_screen)
    Game.screens[Game.screen].leave()
    Game.screen = new_screen

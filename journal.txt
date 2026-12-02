@@ -1,0 +1,31 @@
+# IDEAS
+   - You start with no money and one flower unlocked.
+   - Destroying weeds gives you cuttings. These can be sold 1:1 for coins.
+   - The first flower will just earn coins for each visitor that walks near it.
+   - Once you have enough coins, you can start buying upgrades in the shop.
+   - Upgrades can do all sorts:
+      - Unlock new seeds/tools to buy.
+      - Unlock new decoration sets.
+      - Add weather effects.
+      - Upgrade visitors (amount of money they have to give, spawn rate, etc).
+      - Increase inventory size.
+   - Visitors enter from a specific point and walk across the garden in a straight line until they leave.
+   - Some flowers & decorations can move visitors around.
+      - Sign posts that redirect them.
+      - Smelly flowers that make them turn around.
+   - Some flowers can change the way the visitors move & buff them.
+      - A flower that makes it so that the next time a visitor gives money, it's doubled.
+      - A flower that slows visitors down/speeds them up.
+      - A flower that regenerates money.
+   - Some decorations can add functionality.
+      - Wishing well that costs 5 coins to use - random chance of unlocking a rare decoration.
+      - Compost bin that lets you turn cuttings into fertiliser to buff flowers for a minute or two.
+# TODO
+   - Add visitor spawning on a timer.
+   - Add inventory.
+   - Add weeds spawning.
+   - Implement weed destruction & gaining of cuttings.
+   - Implement selling from the inventory.
+   - Implement buying seeds from the inventory.
+
+# DIARY

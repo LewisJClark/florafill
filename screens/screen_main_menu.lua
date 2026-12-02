@@ -1,23 +1,23 @@
 local main_menu = {
    play_button = {
-      x = (Game.BASE_WIDTH / 2) - 64,
-      y = (Game.BASE_HEIGHT / 2) + 64,
+      x = (BASE_WIDTH / 2) - 64,
+      y = (BASE_HEIGHT / 2) + 64,
       w = 128,
       h = 16,
       text = "Play",
       center_text = true
    },
    settings_button = {
-      x = (Game.BASE_WIDTH / 2) - 64,
-      y = (Game.BASE_HEIGHT / 2) + 88,
+      x = (BASE_WIDTH / 2) - 64,
+      y = (BASE_HEIGHT / 2) + 88,
       w = 128,
       h = 16,
       text = "Settings",
       center_text = true
    },
    quit_button = {
-      x = (Game.BASE_WIDTH / 2) - 64,
-      y = (Game.BASE_HEIGHT / 2) + 112,
+      x = (BASE_WIDTH / 2) - 64,
+      y = (BASE_HEIGHT / 2) + 112,
       w = 128,
       h = 16,
       text = "Quit",
